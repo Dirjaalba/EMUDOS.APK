@@ -1,0 +1,1 @@
+{"name": "EMUDOS", "short_name": "EMUDOS", "start_url": "./", "display": "standalone", "background_color": "#00807f", "theme_color": "#000a80", "icons": [{"src": "ikon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}

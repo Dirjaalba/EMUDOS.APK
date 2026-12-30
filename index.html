@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EMUDOS</title>
+<link rel="stylesheet" href="https://v8.js-dos.com/latest/js-dos.css">
+<style>
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,#1d4f7c,#0b1d33);color:#fff;font:16px system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;background:#0006;border-bottom:3px solid #35b6e8}
+header b{padding:14px}
+label{padding:14px 18px;background:#35b6e8;font-weight:700}
+#status{padding:0 14px;color:#bfe6f7}
+#daftar{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;padding:14px}
+#daftar button{height:80px;background:#ffffff1a;border:2px solid #ffffff55;color:#fff;font-weight:700;overflow-wrap:anywhere}
+#main{position:fixed;inset:0;background:#000;display:none;touch-action:none}
+#bingkai{position:absolute;inset:60px 0 44%}
+#layar,#layar div{width:100%!important;height:100%!important}
+#layar{position:relative}
+#layar canvas{position:absolute!important;inset:0!important;margin:auto!important;width:100%!important;height:100%!important;object-fit:contain;transform:none!important}
+#main.r43 #layar canvas{height:auto!important;max-height:100%!important;aspect-ratio:4/3;object-fit:fill}
+#main.rpenuh #layar canvas{object-fit:fill}
+.k{position:absolute;z-index:9;width:58px;height:58px;border-radius:50%;border:2px solid #fff8;background:#ffffff26;color:#fff;font-weight:700;touch-action:none}
+.k.tekan{background:#35b6e8}
+.kecil{width:54px;height:34px;border-radius:17px}
+@media(orientation:landscape){#bingkai{inset:0}}
+.panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;width:min(320px,92vw);max-height:90vh;overflow:auto;background:#0b1d33;border:2px solid #35b6e8;padding:14px}
+.panel[hidden]{display:none}
+.panel label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0;padding:0;background:none;font-weight:400}
+.panel select,.panel button{min-height:40px;font-size:16px}
+#fps{position:absolute;left:8px;top:8px;z-index:9;color:#7f7;font:700 14px monospace}
+#main.edit .k{border:2px dashed #ffd23f}
+.panel select,#gir{background:#fff!important;color:#0b1d33!important;border-radius:6px;padding:0 8px}
+.panel button{background:#35b6e8!important;color:#06121f!important;font-weight:700;border-radius:8px;padding:0 14px;margin:6px 4px 0 0}
+#selesai,#tutup{background:#ffd23f!important;width:100%}
+#editor{top:4px;transform:translateX(-50%);max-height:45vh;padding:8px;width:min(360px,96vw)}
+#editor.bawah{top:auto;bottom:4px}
+#editor label{margin:4px 0}
+#editor #selesai{width:auto}
+#pesan{position:absolute;left:0;right:0;top:64px;z-index:15;text-align:center;color:#ffd23f;pointer-events:none}
+body{background:#00807f;font-family:Tahoma,Verdana,system-ui,sans-serif}
+#menu{padding:12px;max-width:640px;margin:auto}
+#menu[hidden]{display:none}
+.jendela,.panel,#menu nav>*,#daftar button,.panel button,.panel select,#gir{background:#c3c7cb!important;color:#000!important;border:2px solid!important;border-color:#fff #222 #222 #fff!important;border-radius:0!important}
+.jendela{padding:3px}
+.jendela header{justify-content:flex-start;background:linear-gradient(90deg,#000a80,#1084d0);border:0;padding:10px;font-weight:700;color:#fff}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 6px}
+#menu nav>*{min-height:48px;display:flex;align-items:center;justify-content:center;padding:0;font:700 16px Tahoma,system-ui,sans-serif}
+#status{margin:0 6px;padding:10px;background:#000;color:#5f5;font:14px/1.5 "Courier New",monospace}
+#daftar{min-height:45vh;align-content:start;margin:8px 6px;background:#fff;border:2px solid;border-color:#222 #fff #fff #222}
+#daftar:empty::before{content:"📁 Belum ada game";grid-column:1/-1;text-align:center;color:#555;padding:48px 0}
+#daftar button{height:88px;font:700 15px Tahoma,system-ui,sans-serif}
+#daftar button::before{content:"🕹️";display:block;font-size:28px}
+footer{padding:6px 8px;font-size:12px;color:#000}
+#menu nav>:active,#daftar button:active,.panel button:active{border-color:#222 #fff #fff #222!important}
+.panel{box-shadow:6px 6px 0 #0007}
+.panel>b{display:block;background:#000a80;color:#fff;padding:8px;margin-bottom:6px}
+#selesai,#tutup{background:#c3c7cb!important}
+nav label:first-child{order:0}
+nav #gir{grid-column:1/-1}
+#main{background:linear-gradient(#d6d2c4,#a9a595)!important;-webkit-touch-callout:none}
+#bingkai{inset:56px 8px 45%;background:#000;border:10px solid #4a4a52;border-bottom-width:16px;border-radius:10px;box-shadow:0 0 0 3px #77736a,inset 0 0 8px #000}
+@media(orientation:landscape){#bingkai{inset:6px 23%}}
+#main .k{border-radius:6px!important;font:700 14px Tahoma,system-ui,sans-serif;color:#111!important;background:#ddd9cc!important;border:3px solid!important;border-color:#fffef5 #55524a #55524a #fffef5!important;box-shadow:0 4px 0 #6b675c}
+#main .k.arah{background:#33343a!important;color:#fff!important;border-color:#777 #000 #000 #777!important}
+#main .k.aksi{border-radius:50%!important;background:#a82a45!important;color:#fff!important;border-color:#e2718a #5c1022 #5c1022 #e2718a!important}
+#main .k.tekan{filter:brightness(.7);box-shadow:none;margin-top:4px}
+#main.edit .k{border:3px dashed #000a80!important}
+#fps{color:#0a5c0a}
+#pesan{color:#000a80;font-weight:700}
+#menu{padding:8px;min-height:100vh;display:flex;flex-direction:column}
+#menu .jendela{flex:1;display:flex;flex-direction:column;box-shadow:4px 4px 0 #0006}
+.jendela header{display:flex;justify-content:space-between;padding:6px 8px;font-size:14px;letter-spacing:1px}
+header i{font-style:normal;background:#c3c7cb;color:#000;padding:0 6px;letter-spacing:6px}
+.merek{margin:8px 6px 0;padding:14px;background:#000;border:2px solid;border-color:#222 #fff #fff #222;font-family:"Courier New",monospace;color:#5f5}
+.merek b{display:block;font-size:26px}
+.merek small{color:#bbb}
+#menu nav{grid-template-columns:repeat(3,1fr);gap:4px;padding:8px 6px}
+#menu nav>*{grid-column:auto!important;min-height:44px;font-size:14px}
+#status{order:9;margin:4px 6px;padding:6px 8px;background:none;color:#000;font:13px Tahoma,system-ui,sans-serif;border:1px solid;border-color:#666 #fff #fff #666}
+.judul{display:flex;justify-content:space-between;margin:0 6px;padding:5px 10px;font-size:12px;font-weight:700;border:2px solid;border-color:#fff #444 #444 #fff}
+#daftar{flex:1;display:block;margin:0 6px;padding:2px;min-height:200px}
+#daftar:empty::before{content:"Belum ada game. Tekan Muat ZIP.";display:block}
+#daftar button{display:flex;align-items:center;gap:12px;width:100%;height:auto;min-height:52px;padding:6px 8px;text-align:left;background:#fff!important;border:0!important;border-bottom:1px solid #ccc!important;font-size:15px}
+#daftar button::before{content:"DOS";flex:none;width:38px;padding:8px 0;text-align:center;background:#000;color:#5f5;font:700 12px "Courier New",monospace}
+#daftar button:active{background:#000a80!important;color:#fff!important}
+footer{order:10;line-height:1.6;text-align:center}
+#alat{position:absolute;top:6px;right:6px;left:6px;z-index:12;display:flex;justify-content:flex-end;gap:5px}
+#main #alat .k{position:static;width:46px;height:36px}
+#main #alat .k.aktif{background:#ffd23f!important}
+#sentuh{position:absolute;inset:56px 8px 45%;z-index:5;touch-action:none}
+#klik{position:absolute;top:52%;left:8px;right:8px;z-index:11;display:flex;justify-content:space-between}
+#main #klik .k{position:static;width:96px;height:36px}
+#ketik{position:absolute;left:0;right:0;bottom:0;z-index:14;background:#8d897b;padding:6px 3px}
+#ketik div{display:flex;justify-content:center;gap:3px;margin-bottom:7px}
+#main #ketik .k{position:static;flex:1;min-width:0;height:42px;padding:0}
+#klik[hidden],#ketik[hidden],#sentuh[hidden]{display:none}
+#fps{top:48px!important}
+@media(orientation:landscape){#bingkai,#sentuh{inset:46px 23% 6px}#klik{top:auto;bottom:8px;left:25%;right:25%}}
+#bantuan a{color:#7fe0ff}
+#paham{width:100%}
+#stik{position:absolute;z-index:9;width:130px;height:130px;margin:-65px;border-radius:50%;background:#77736a;border:4px solid #33343a;touch-action:none}
+#stik i{position:absolute;left:36px;top:36px;width:50px;height:50px;border-radius:50%;background:#33343a;box-shadow:0 4px 6px #0008}
+[data-tema=hijau] #main{background:#0c2a12!important}
+[data-tema=hijau],[data-tema=hijau] #menu .merek{color:#5f5}
+body[data-tema=hijau]{background:#031a08}
+body[data-tema=biru]{background:#0000aa}
+[data-tema=biru] #main{background:#0000aa!important}
+body[data-tema=gelap]{background:#15161a}
+[data-tema=gelap] #main{background:#222329!important}
+[data-tema=hijau] #pesan,[data-tema=biru] #pesan,[data-tema=gelap] #pesan,[data-tema=hijau] #fps,[data-tema=biru] #fps,[data-tema=gelap] #fps{color:#ffd23f}
+#ketik{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(440px,100%);background:#8d897bcc!important;padding:4px 3px!important;border-radius:8px 8px 0 0}
+#ketik div{margin-bottom:4px!important}
+#main #ketik .k{height:30px!important;font-size:12px!important;border-width:2px!important;box-shadow:0 2px 0 #6b675c!important}
+#main #klik .k{height:30px;width:80px;font-size:12px;opacity:.65}
+#kursor{position:absolute;z-index:8;width:18px;height:26px;pointer-events:none;background:#fff;clip-path:polygon(0 0,100% 65%,58% 68%,80% 100%,58% 100%,40% 72%,0 90%);filter:drop-shadow(1px 1px 0 #000) drop-shadow(-1px -1px 0 #000)}
+#kursor[hidden]{display:none}
+#daftar button img{width:38px;height:38px;object-fit:cover;border:1px solid #000}
+#daftar button.bergambar::before{display:none}
+#daftar .ikon{flex:none;width:38px;height:38px;border:1px solid #000;color:#fff;font:700 14px "Courier New",monospace;display:flex;align-items:center;justify-content:center}
+#daftar .ikon::after{content:attr(data-huruf)}
+</style>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="ikon.png">
+<meta name="theme-color" content="#000a80">
+</head>
+<body>
+<section id="menu">
+  <div class="jendela">
+  <header><span>EMUDOS</span><i aria-hidden="true">_ □ ×</i></header>
+  <div class="merek"><b>C:\&gt; EMUDOS</b><small>Emulator game DOS klasik</small></div>
+  <nav><label for="berkas">Muat ZIP</label><label for="folder">Buka folder</label><button id="gir">Pengaturan</button><button id="tanya">Bantuan</button></nav>
+  <input type="file" id="berkas" accept=".zip,.jsdos" multiple hidden>
+  <input type="file" id="folder" webkitdirectory multiple hidden>
+  <p id="status" role="status">Tekan “Muat ZIP” untuk memilih game.</p>
+  <div class="judul"><span>Nama game</span><span>Pustaka</span></div>
+  <div id="daftar"></div>
+  <footer>Tahan lama nama game untuk Mode 3D, sampul, atau hapus.<br><b>EMUDOS</b> · Dir2dStudio bersama Claude (Anthropic)<br>Game milik pembuatnya masing-masing.</footer>
+  </div>
+</section>
+<section id="main">
+  <div id="bingkai"><div id="layar"></div></div>
+  <div id="sentuh" hidden></div>
+  <div id="tombol"></div>
+  <div id="kursor" hidden></div>
+  <div id="alat"></div>
+  <div id="klik" hidden><button class="k" data-m="0">Klik kiri</button><button class="k" data-m="1">Klik kanan</button></div>
+  <div id="ketik" hidden></div>
+  <span id="fps" hidden></span><div id="pesan" role="status"></div>
+</section>
+<section class="panel" id="bantuan" hidden>
+  <b>Bantuan EMUDOS</b>
+  <p>1. Tekan <strong>Muat ZIP</strong> atau <strong>Buka folder</strong>, lalu ketuk nama game.<br>
+  2. Tombol atas: ⏸ menu jeda game, ⌨ keyboard, 🖱 mouse, 💾 simpan (simpan dulu di dalam game).<br>
+  3. Lag atau suara putus: CPU “Sedang”, Lewati frame 1, Suara “Anti putus”.<br>
+  4. Combo: Pengaturan → Ubah tombol.</p>
+  <p><a href="https://oldgamesdownload.com/platform/dos/" target="_blank" rel="noopener">Cari game DOS (oldgamesdownload.com)</a><br>
+  <small>Situs pihak ketiga. Tidak semua game di sana legal dibagikan; utamakan freeware, shareware, atau game milik Anda.</small></p>
+  <button id="paham">Tutup</button>
+</section>
+<section class="panel" id="opsi" hidden>
+  <b id="o_nama"></b>
+  <button id="o_3d"></button> <button id="o_sampul">Pasang sampul</button> <button id="o_polos">Hapus sampul</button> <button id="o_hapus">Hapus game</button> <button id="o_tutup">Tutup</button>
+  <input type="file" id="o_file" accept="image/*" hidden>
+</section>
+<section class="panel" id="atur" hidden>
+  <b>Pengaturan</b>
+  <label>Tema warna<select id="s_tema"><option value="klasik">Krem klasik</option><option value="hijau">Monitor hijau</option><option value="biru">Biru DOS</option><option value="gelap">Gelap</option></select></label>
+  <label>Kontrol arah<select id="s_arahan"><option value="tombol">Tombol</option><option value="joystick">Joystick</option></select></label>
+  <label>Orientasi<select id="s_orientasi"><option value="auto">Otomatis</option><option value="landscape">Lanskap</option><option value="portrait">Tegak</option></select></label>
+  <label>Gambar<select id="s_gambar"><option value="pixelated">Tajam (piksel)</option><option value="smooth">Halus</option></select></label>
+  <label>Rasio<select id="s_rasio"><option value="asli">Proporsional</option><option value="43">4:3</option><option value="penuh">Penuhi layar</option></select></label>
+  <label>Kecepatan CPU*<select id="s_cpu"><option value="auto">Otomatis</option><option value="max">Maksimal</option><option value="fixed 3000">Lambat</option><option value="fixed 20000">Sedang</option></select></label>
+  <label>Lewati frame*<select id="s_lompat"><option value="0">Tidak</option><option value="1">1 (anti-lag)</option><option value="2">2 (HP lambat)</option></select></label>
+  <label>Suara*<select id="s_suara"><option value="44100,2048,40">Jernih</option><option value="44100,4096,80">Anti putus</option><option value="22050,4096,80">Ringan</option></select></label>
+  <label>Kecerahan<input type="range" id="s_terang" min="50" max="150"></label>
+  <label>Transparansi tombol<input type="range" id="s_alfa" min="20" max="100"></label>
+  <label>Tombol ⏸ mengirim<select id="s_jeda"><option value="Esc">Esc</option><option value="P">P</option></select></label>
+  <label>Jenis mouse<select id="s_tikus"><option value="relatif">Geser (game 3D)</option><option value="absolut">Kursor</option></select></label>
+  <label>Getaran tombol<input type="checkbox" id="s_getar"></label>
+  <label>Tampilkan FPS<input type="checkbox" id="s_fps"></label>
+  <small>* berlaku saat game dibuka lagi</small><br>
+  <button id="ubah">Ubah tombol</button> <button id="tutup">Tutup</button>
+</section>
+<section class="panel" id="editor" hidden>
+  <b>Geser tombol untuk memindahkan</b> <button id="pindah">⇅ Pindah panel</button>
+  <label>Fungsi<select id="e_kode"></select></label>
+  <label>Ukuran<input type="range" id="e_ukuran" min="34" max="90"></label>
+  <label>Combo<input id="e_combo" placeholder="Ctrl+▲" size="10"></label>
+  <button id="tambah">+ Tambah</button> <button id="combo">+ Combo</button> <button id="hapus">Hapus</button> <button id="reset">Reset</button> <button id="selesai">✓ Selesai</button>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://v8.js-dos.com/latest/js-dos.js"></script>
+<script>
+(() => {
+const el = id => document.getElementById(id);
+const lapor = t => el('status').textContent = t;
+let game = '', zip, ci, dos, namaZip, idSimpan;
+const pesan = t => { el('pesan').textContent = t; setTimeout(() => el('pesan').textContent = '', 4000); };
+function db(mode, aksi) {
+  return new Promise((ok, gagal) => {
+    const buka = indexedDB.open('pemutar-dos', 1);
+    buka.onupgradeneeded = () => buka.result.createObjectStore('s');
+    buka.onerror = () => gagal(buka.error);
+    buka.onsuccess = () => {
+      const tx = buka.result.transaction('s', mode), r = aksi(tx.objectStore('s'));
+      tx.oncomplete = () => { buka.result.close(); ok(r.result); };
+      tx.onerror = tx.onabort = () => { buka.result.close(); gagal(tx.error); };
+    };
+  });
+}
+async function simpanGame() {
+  if (!ci) return pesan('Game belum siap');
+  try {
+    const data = await ci.persist();
+    if (!data) return pesan('Belum ada data baru. Simpan dulu di dalam game.');
+    const baru = await JSZip.loadAsync(data);
+    const lama = await db('readonly', t => t.get(idSimpan));
+    const gabung = lama ? await JSZip.loadAsync(lama) : new JSZip();
+    for (const f of Object.values(baru.files))
+      if (!f.dir && !f.name.startsWith('.jsdos')) gabung.file(f.name, await f.async('uint8array'));
+    const hasil = await gabung.generateAsync({type: 'uint8array'});
+    await db('readwrite', t => t.put(hasil, idSimpan));
+    pesan('Data game tersimpan');
+  } catch (e) { pesan('Gagal menyimpan: ' + (e && e.message || e)); }
+}
+const siap = typeof Dos !== 'undefined' && typeof JSZip !== 'undefined';
+if (!siap) lapor('Mesin gagal dimuat. Buka di Chrome dengan internet aktif, lalu muat ulang.');
+
+const kunci = {'▲':265,'▼':264,'◀':263,'▶':262,Spasi:32,Enter:257,Esc:256,Ctrl:341,Alt:342,Shift:340,Tab:258,Bksp:259,Ins:260,Del:261,PgUp:266,PgDn:267,Home:268,End:269};
+for (let i = 0; i < 26; i++) kunci[String.fromCharCode(65 + i)] = 65 + i;
+for (let i = 0; i < 10; i++) kunci[i] = 48 + i;
+for (let i = 1; i <= 12; i++) kunci['F' + i] = 289 + i;
+for (const n in kunci) el('e_kode').add(new Option(n, n));
+
+// [nama, x%, y%, ukuran]
+const awal = {
+  tegak: [['▲',22,76],['▼',22,90],['◀',8,83],['▶',36,83],['Spasi',78,76],['Ctrl',78,90],['Alt',64,83],['Enter',92,83],
+    ['Esc',10,60,46],['Tab',30,60,46],['Shift',50,60,46],['Y',70,60,46],['N',90,60,46],['1',30,67,46],['2',50,67,46],['3',70,67,46],['F1',90,67,46],['Bksp',10,67,46]],
+  datar: [['▲',11,55],['▼',11,85],['◀',4.5,70],['▶',17.5,70],['Spasi',89,55],['Ctrl',89,85],['Alt',82.5,70],['Enter',95.5,70],
+    ['Esc',5,12,44],['Tab',11.5,12,44],['Shift',18,12,44],['Y',5,28,44],['N',11.5,28,44],['F1',18,28,44],['1',82,30,44],['2',88.5,30,44],['3',95,30,44]]
+};
+const baca = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+const tulis = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const salin = v => JSON.parse(JSON.stringify(v));
+const set = Object.assign({gambar:'pixelated', rasio:'asli', cpu:'auto', tikus:'relatif', jeda:'Esc', tema:'klasik', arahan:'tombol', getar:true, lompat:'0', suara:'44100,4096,80', orientasi:'landscape', terang:100, alfa:80, fps:false}, baca('set', {}));
+let tata = baca('tata2', salin(awal)), edit = false, pilih = null;
+const arah = () => innerWidth > innerHeight ? 'datar' : 'tegak';
+
+function gambarTombol() {
+  el('tombol').innerHTML = '';
+  const joy = set.arahan === 'joystick' && !edit;
+  if (joy) buatStik();
+  for (const t of tata[arah()]) {
+    if (joy && '▲▼◀▶'.includes(t[0])) continue;
+    const [nama, x, y, u = 52] = t;
+    const b = document.createElement('button');
+    b.textContent = nama;
+    b.className = 'k' + ('▲▼◀▶'.includes(nama) ? ' arah' : ['Spasi','Ctrl','Alt','Enter'].includes(nama) ? ' aksi' : '');
+    b.oncontextmenu = e => e.preventDefault();
+    b.style.cssText = `left:${x}%;top:${y}%;width:${u}px;height:${u}px;transform:translate(-50%,-50%);opacity:${set.alfa / 100}`;
+    const tekan = v => { b.classList.toggle('tekan', v); if (v) getar(); kirim(nama, v); };
+    let geser = false;
+    b.onpointerdown = e => {
+      e.preventDefault();
+      b.setPointerCapture(e.pointerId);
+      if (!edit) return tekan(true);
+      geser = true; pilih = t;
+      el('e_kode').value = nama; el('e_ukuran').value = u;
+    };
+    b.onpointermove = e => {
+      if (!geser) return;
+      t[1] = e.clientX / innerWidth * 100; t[2] = e.clientY / innerHeight * 100;
+      b.style.left = t[1] + '%'; b.style.top = t[2] + '%';
+    };
+    b.onpointerup = b.onpointercancel = () => {
+      if (geser) { geser = false; tulis(game ? 'tata2:' + game : 'tata2', tata); } else if (!edit) tekan(false);
+    };
+    el('tombol').append(b);
+  }
+}
+async function putar() {
+  try {
+    if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+    if (set.orientasi === 'auto') screen.orientation.unlock();
+    else await screen.orientation.lock(set.orientasi);
+  } catch (e) {}
+}
+function buatStik() {
+  const d = document.createElement('div'), p = document.createElement('i');
+  d.id = 'stik'; d.append(p);
+  d.style.left = arah() === 'datar' ? '11%' : '22%';
+  d.style.top = arah() === 'datar' ? '70%' : '83%';
+  d.style.opacity = set.alfa / 100;
+  let tahan = [], pakai = false;
+  const atur = baru => {
+    tahan.filter(n => !baru.includes(n)).forEach(n => kirim(n, false));
+    baru.filter(n => !tahan.includes(n)).forEach(n => { getar(); kirim(n, true); });
+    tahan = baru;
+  };
+  const geser = e => {
+    const r = d.getBoundingClientRect();
+    let x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+    const k = Math.min(1, 42 / (Math.hypot(x, y) || 1));
+    x *= k; y *= k;
+    p.style.transform = `translate(${x}px,${y}px)`;
+    atur([x < -16 && '◀', x > 16 && '▶', y < -16 && '▲', y > 16 && '▼'].filter(Boolean));
+  };
+  d.onpointerdown = e => { e.preventDefault(); d.setPointerCapture(e.pointerId); pakai = true; geser(e); };
+  d.onpointermove = e => { if (pakai) geser(e); };
+  d.onpointerup = d.onpointercancel = () => { pakai = false; p.style.transform = ''; atur([]); };
+  el('tombol').append(d);
+}
+function terapkan() {
+  document.body.dataset.tema = set.tema;
+  if (!['asli','43','penuh'].includes(set.rasio)) set.rasio = 'asli';
+  el('s_rasio').value = set.rasio;
+  el('main').classList.toggle('r43', set.rasio === '43');
+  el('main').classList.toggle('rpenuh', set.rasio === 'penuh');
+  el('layar').style.filter = +set.terang === 100 ? '' : `brightness(${set.terang}%)`;
+  el('layar').style.imageRendering = set.gambar;
+  el('fps').hidden = !set.fps;
+  gambarTombol();
+}
+for (const k in set) {
+  const i = el('s_' + k), cek = i.type === 'checkbox';
+  i[cek ? 'checked' : 'value'] = set[k];
+  i.oninput = () => { set[k] = cek ? i.checked : i.value; tulis('set', set); terapkan(); if (k === 'orientasi' && dos) putar(); };
+}
+const simpan = () => { tulis(game ? 'tata2:' + game : 'tata2', tata); gambarTombol(); };
+const bukaEditor = v => { edit = v; el('editor').hidden = !v; el('main').classList.toggle('edit', v); pilih = null; gambarTombol(); };
+el('tanya').onclick = () => el('bantuan').hidden = false;
+el('paham').onclick = () => el('bantuan').hidden = true;
+el('gir').onclick = () => el('atur').hidden = false;
+el('tutup').onclick = () => el('atur').hidden = true;
+el('ubah').onclick = () => {
+  el('atur').hidden = true;
+  el('menu').hidden = true; el('main').style.display = 'block';
+  bukaEditor(true);
+};
+el('selesai').onclick = () => {
+  bukaEditor(false);
+  if (!dos) { el('menu').hidden = false; el('main').style.display = 'none'; }
+};
+el('pindah').onclick = () => el('editor').classList.toggle('bawah');
+el('e_kode').onchange = () => { if (pilih) { pilih[0] = el('e_kode').value; simpan(); } };
+el('e_ukuran').oninput = () => { if (pilih) { pilih[3] = +el('e_ukuran').value; simpan(); } };
+el('tambah').onclick = () => { pilih = [el('e_kode').value, 50, 15, +el('e_ukuran').value]; tata[arah()].push(pilih); simpan(); };
+el('hapus').onclick = () => { if (pilih) { tata[arah()].splice(tata[arah()].indexOf(pilih), 1); pilih = null; simpan(); } };
+el('reset').onclick = () => { tata[arah()] = salin(awal[arah()]); pilih = null; simpan(); };
+addEventListener('resize', gambarTombol);
+
+const getar = () => { if (set.getar && navigator.vibrate) navigator.vibrate(15); };
+function kirim(nama, v) {
+  if (!ci) return;
+  const k = String(nama).split('+').map(n => kunci[n]).filter(Boolean);
+  if (!v) k.reverse();
+  k.forEach(c => ci.sendKeyEvent(c, v));
+}
+function pegang(b, turun, naik) {
+  b.oncontextmenu = e => e.preventDefault();
+  b.onpointerdown = e => { e.preventDefault(); b.setPointerCapture(e.pointerId); b.classList.add('tekan'); getar(); turun(); };
+  b.onpointerup = b.onpointercancel = () => { b.classList.remove('tekan'); naik(); };
+}
+function tombolAlat(teks, label, aksi) {
+  const b = document.createElement('button');
+  b.textContent = teks; b.className = 'k'; b.setAttribute('aria-label', label);
+  b.onclick = () => { getar(); aksi(b); };
+  el('alat').append(b);
+}
+tombolAlat('⏸', 'Jeda', () => { kirim(set.jeda, true); setTimeout(() => kirim(set.jeda, false), 100); });
+tombolAlat('⌨', 'Keyboard', b => b.classList.toggle('aktif', !(el('ketik').hidden = !el('ketik').hidden)));
+tombolAlat('🖱', 'Mode mouse', b => {
+  const mati = el('sentuh').hidden;
+  el('sentuh').hidden = el('klik').hidden = el('kursor').hidden = !mati;
+  if (mati) setTimeout(() => gerak(0, 0), 0);
+  b.classList.toggle('aktif', mati);
+  if (mati) pesan('Geser layar untuk menggerakkan kursor, ketuk untuk klik');
+});
+tombolAlat('💾', 'Simpan', simpanGame);
+tombolAlat('⚙', 'Pengaturan', () => el('atur').hidden = false);
+tombolAlat('✕', 'Keluar', () => location.reload());
+
+for (const baris of ['1234567890', 'QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM', 'Esc Shift Spasi Bksp Enter']) {
+  const d = document.createElement('div');
+  for (const n of baris.includes(' ') ? baris.split(' ') : [...baris]) {
+    const b = document.createElement('button');
+    b.textContent = n; b.className = 'k';
+    pegang(b, () => kirim(n, true), () => kirim(n, false));
+    d.append(b);
+  }
+  el('ketik').append(d);
+}
+
+const klik = (m, v) => { if (ci) ci.sendMouseButton(m, v); };
+for (const b of el('klik').children) pegang(b, () => klik(+b.dataset.m, true), () => klik(+b.dataset.m, false));
+let titik = null, u = 0.5, v = 0.5;
+function gerak(dx, dy) {
+  const c = el('layar').querySelector('canvas');
+  if (!c) return;
+  const r = c.getBoundingClientRect();
+  let w = r.width, h = r.height;
+  if (set.rasio === 'asli') {
+    const k = Math.min(r.width / c.width, r.height / c.height);
+    w = c.width * k; h = c.height * k;
+  }
+  u = Math.min(1, Math.max(0, u + dx / w));
+  v = Math.min(1, Math.max(0, v + dy / h));
+  el('kursor').style.left = r.left + (r.width - w) / 2 + u * w + 'px';
+  el('kursor').style.top = r.top + (r.height - h) / 2 + v * h + 'px';
+  el('kursor').style.display = set.tikus === 'absolut' ? '' : 'none';
+  if (!ci) return;
+  if (set.tikus === 'absolut') ci.sendMouseMotion(u, v);
+  else if (dx || dy) ci.sendMouseRelativeMotion(dx * 2, dy * 2);
+  if (ci.sendMouseSync) ci.sendMouseSync();
+}
+addEventListener('resize', () => setTimeout(() => gerak(0, 0), 300));
+el('sentuh').onpointerdown = e => {
+  e.preventDefault();
+  el('sentuh').setPointerCapture(e.pointerId);
+  titik = {x: e.clientX, y: e.clientY, jarak: 0};
+};
+el('sentuh').onpointermove = e => {
+  if (!titik) return;
+  const dx = e.clientX - titik.x, dy = e.clientY - titik.y;
+  titik.x = e.clientX; titik.y = e.clientY; titik.jarak += Math.abs(dx) + Math.abs(dy);
+  gerak(dx, dy);
+};
+el('sentuh').onpointerup = () => {
+  if (titik && titik.jarak < 8) { getar(); klik(0, true); setTimeout(() => klik(0, false), 80); }
+  titik = null;
+};
+el('sentuh').onpointercancel = () => titik = null;
+
+el('combo').onclick = () => {
+  const nama = el('e_combo').value.split('+').map(x => Object.keys(kunci).find(k => k.toLowerCase() === x.trim().toLowerCase()));
+  if (nama.length < 2 || nama.includes(undefined)) return alert('Contoh: Ctrl+▲ atau Alt+Spasi');
+  pilih = [nama.join('+'), 50, 40, 58];
+  tata[arah()].push(pilih); simpan();
+};
+
+// gamepad: nomor tombol standar -> tombol game
+const peta = {0:'Ctrl', 1:'Alt', 2:'Spasi', 3:'Shift', 8:'Esc', 9:'Enter', 12:'▲', 13:'▼', 14:'◀', 15:'▶'};
+let aktif = new Set();
+let stikJalan = false;
+function bacaStik() {
+  const baru = new Set();
+  for (const g of (navigator.getGamepads ? navigator.getGamepads() : [])) {
+    if (!g) continue;
+    for (const i in peta) if (g.buttons[i] && g.buttons[i].pressed) baru.add(peta[i]);
+    const [x = 0, y = 0] = g.axes;
+    if (x < -0.5) baru.add('◀'); if (x > 0.5) baru.add('▶');
+    if (y < -0.5) baru.add('▲'); if (y > 0.5) baru.add('▼');
+  }
+  if (ci) {
+    baru.forEach(n => { if (!aktif.has(n)) kirim(n, true); });
+    aktif.forEach(n => { if (!baru.has(n)) kirim(n, false); });
+    aktif = baru;
+  }
+  stikJalan = [...(navigator.getGamepads ? navigator.getGamepads() : [])].some(g => g);
+  if (stikJalan) requestAnimationFrame(bacaStik);
+}
+
+addEventListener('gamepadconnected', () => { pesan('Gamepad terhubung'); if (!stikJalan) { stikJalan = true; requestAnimationFrame(bacaStik); } });
+
+let bingkai = 0;
+setInterval(() => { el('fps').textContent = 'FPS ' + bingkai; bingkai = 0; }, 1000);
+terapkan();
+
+async function jalankan(path) {
+  if (!siap || dos) return;
+  game = namaZip;
+  tata = baca('tata2:' + game, baca('tata2', salin(awal)));
+  gambarTombol();
+  try { await navigator.wakeLock.request('screen'); } catch (e) {}
+  el('menu').hidden = true;
+  el('main').style.display = 'block';
+  await putar();
+  const bagian = path.split('/');
+  const nama = bagian.pop();
+  const perintah = ['mount c .', 'c:', ...bagian.map(f => 'cd ' + (f.length > 8 || f.includes(' ') ? f.replace(/[ .]/g, '').slice(0, 6) + '~1' : f)), nama];
+  const tiga = baca('mode:' + namaZip, false);
+  const [rate, blok, pra] = (tiga ? '22050,4096,80' : set.suara).split(',');
+  idSimpan = 'save:' + namaZip;
+  try {
+    const lama = await db('readonly', t => t.get(idSimpan)) || await db('readonly', t => t.get(namaZip + '/' + path));
+    if (lama) {
+      const z = await JSZip.loadAsync(lama);
+      for (const f of Object.values(z.files)) if (!f.dir) zip.file(f.name, await f.async('uint8array'));
+    }
+  } catch (e) { pesan('Simpanan lama gagal dimuat'); }
+  for (const f of Object.values(zip.files).filter(f => /(^|\/)s3\.ini$/i.test(f.name))) {
+    const t = await f.async('string');
+    if (/No Digital Device/i.test(t)) {
+      zip.file(f.name, t.replace(/\[DIGITAL\][^\[]*/i, ['[DIGITAL]', 'DeviceName  = Sound Blaster 16/AWE32', 'DeviceIRQ   = 7', 'DeviceDMA   = 1', 'DevicePort  = 0x220', 'DeviceID    = 0xe015', '', ''].join('\r\n')));
+    }
+  }
+  zip.file('.jsdos/dosbox.conf', '[dosbox]\nmemsize=32\n[cpu]\ncore=auto\ncycles=' + (tiga ? 'max' : set.cpu) + '\n[render]\nframeskip=' + (tiga ? 1 : set.lompat) + (tiga ? '\n[midi]\nmpu401=none\nmididevice=none\n[gus]\ngus=false' : '') + '\n[mixer]\nrate=' + rate + '\nblocksize=' + blok + '\nprebuffer=' + pra + '\n[autoexec]\n' + perintah.join('\n') + '\n');
+  const blob = await zip.generateAsync({type: 'blob'});
+  dos = Dos(el('layar'), {
+    url: URL.createObjectURL(blob),
+    pathPrefix: 'https://v8.js-dos.com/latest/emulators/',
+    autoStart: true,
+    kiosk: true,
+    workerThread: true,
+    renderBackend: 'webgl',
+    imageRendering: set.gambar,
+    renderAspect: 'AsIs',
+    onEvent: (nama, c) => { if (nama === 'ci-ready') { ci = c; ci.events().onFrame(() => bingkai++); } }
+  });
+}
+
+const PROGRAM = /\.(exe|com|bat)$/i, BANTU = /(cwsdpmi|dos4gw)\.exe$/i;
+function kotak(teks, aksi) {
+  const b = document.createElement('button');
+  b.textContent = teks;
+  b.onclick = aksi;
+  el('daftar').append(b);
+  return b;
+}
+async function rak() {
+  el('daftar').innerHTML = '';
+  try {
+    const kunciDb = await db('readonly', t => t.getAllKeys());
+    for (const k of kunciDb.filter(k => k.startsWith('game:')).sort()) {
+      const nama = k.slice(5);
+      const b = kotak(nama.replace(/\.(zip|jsdos)$/i, ''), () => buka(nama));
+      b.oncontextmenu = e => {
+        e.preventDefault();
+        opsi = nama;
+        el('o_nama').textContent = nama;
+        el('o_3d').textContent = 'Mode 3D: ' + (baca('mode:' + nama, false) ? 'nyala' : 'mati');
+        el('opsi').hidden = false;
+      };
+      let gambar = await db('readonly', t => t.get('cover:' + nama));
+      if (!gambar) { try { gambar = await cariIkon(nama); } catch (err) {} }
+      if (gambar) {
+        const g = new Image();
+        g.alt = '';
+        g.onerror = () => inisial(b, nama);
+        g.src = URL.createObjectURL(gambar);
+        b.prepend(g);
+        b.classList.add('bergambar');
+      } else inisial(b, nama);
+    }
+    if (siap) lapor('Ketuk game untuk bermain.');
+  } catch (e) { lapor('Penyimpanan tidak tersedia di browser ini.'); }
+}
+let opsi = '';
+const tutupOpsi = () => { el('opsi').hidden = true; rak(); };
+el('o_3d').onclick = () => {
+  const v = !baca('mode:' + opsi, false);
+  tulis('mode:' + opsi, v);
+  el('o_3d').textContent = 'Mode 3D: ' + (v ? 'nyala' : 'mati');
+};
+el('o_tutup').onclick = () => el('opsi').hidden = true;
+el('o_sampul').onclick = () => el('o_file').click();
+el('o_file').onchange = async e => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  try { await db('readwrite', t => t.put(f, 'cover:' + opsi)); } catch (err) { lapor('Sampul gagal disimpan.'); }
+  tutupOpsi();
+};
+el('o_polos').onclick = async () => { await db('readwrite', t => t.delete('cover:' + opsi)); tutupOpsi(); };
+el('o_hapus').onclick = async () => {
+  if (!confirm('Hapus ' + opsi + ' beserta simpanannya?')) return;
+  for (const k of ['game:', 'cover:', 'save:', 'icon:']) await db('readwrite', t => t.delete(k + opsi));
+  try { localStorage.removeItem('tata2:' + opsi); localStorage.removeItem('mode:' + opsi); } catch (err) {}
+  tutupOpsi();
+};
+async function buka(nama, data) {
+  if (!siap) return;
+  try {
+    zip = await JSZip.loadAsync(data || await db('readonly', t => t.get('game:' + nama)));
+    namaZip = nama;
+    // jika semua file ada di dalam satu folder, naikkan isinya ke C:\
+    for (;;) {
+      const isi = Object.values(zip.files).filter(f => !f.dir && !f.name.startsWith('.jsdos'));
+      const atas = isi.length ? isi[0].name.split('/')[0] + '/' : '';
+      if (!atas || !isi.every(f => f.name.startsWith(atas))) break;
+      lapor('Menyiapkan folder game...');
+      const baru = new JSZip();
+      for (const f of isi) baru.file(f.name.slice(atas.length), await f.async('uint8array'), {date: f.date});
+      zip = baru;
+    }
+    const daftar = Object.keys(zip.files).filter(n => PROGRAM.test(n) && !BANTU.test(n));
+    if (!daftar.length) return lapor('Tidak ada program game di ' + nama);
+    if (daftar.length === 1) return jalankan(daftar[0]);
+    el('daftar').innerHTML = '';
+    kotak('⬅ Kembali', rak);
+    daftar.forEach(n => kotak(n, () => jalankan(n)));
+    lapor('Pilih program untuk ' + nama);
+  } catch (e) { lapor('Game tidak bisa dibuka: ' + e.message); }
+}
+async function cariIkon(nama) {
+  let ikon = await db('readonly', t => t.get('icon:' + nama));
+  if (ikon !== undefined) return ikon;
+  const z = await JSZip.loadAsync(await db('readonly', t => t.get('game:' + nama)));
+  const nilai = n => {
+    const f = n.split('/').pop().toLowerCase();
+    const utama = /^(icon|cover|logo|folder|boxart|title)/.test(f);
+    if (f.endsWith('.ico')) return utama ? 5 : 4;
+    return utama && /\.(png|jpe?g|gif|bmp|webp)$/.test(f) ? 3 : 0;
+  };
+  const pilihan = Object.values(z.files).filter(f => !f.dir && nilai(f.name)).sort((a, b) => nilai(b.name) - nilai(a.name))[0];
+  ikon = 0;
+  if (pilihan) {
+    const e = pilihan.name.split('.').pop().toLowerCase();
+    const jenis = e === 'ico' ? 'image/x-icon' : 'image/' + (e === 'jpg' ? 'jpeg' : e);
+    ikon = new Blob([await pilihan.async('uint8array')], {type: jenis});
+  }
+  await db('readwrite', t => t.put(ikon, 'icon:' + nama));
+  return ikon;
+}
+function inisial(b, nama) {
+  const huruf = nama.replace(/\.(zip|jsdos)$/i, '').split(/[^a-z0-9]+/i).filter(Boolean).slice(0, 2).map(k => k[0]).join('').toUpperCase() || 'DOS';
+  const warna = [...nama].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 0);
+  const i = document.createElement('span');
+  i.className = 'ikon';
+  i.dataset.huruf = huruf;
+  i.style.background = `hsl(${warna},55%,30%)`;
+  b.querySelector('img,.ikon')?.remove();
+  b.prepend(i);
+  b.classList.add('bergambar');
+}
+async function tambah(nama, data) {
+  try {
+    await db('readwrite', t => t.delete('icon:' + nama)); await db('readwrite', t => t.put(data, 'game:' + nama)); return true; }
+  catch (e) { return false; }
+}
+async function impor(e) {
+  const files = [...e.target.files];
+  e.target.value = '';
+  if (!files.length || !siap) return;
+  lapor('Memasukkan game...');
+  let masuk = 0, gagal = 0;
+  const catat = ok => ok ? masuk++ : gagal++;
+  const zips = files.filter(f => /\.(zip|jsdos)$/i.test(f.name));
+  for (const f of zips) {
+    try {
+      const z = await JSZip.loadAsync(f);
+      catat(Object.keys(z.files).some(n => PROGRAM.test(n) && !BANTU.test(n)) && await tambah(f.name, f));
+    } catch (err) { gagal++; }
+  }
+  const lain = files.filter(f => !zips.includes(f) && f.webkitRelativePath).map(f => [f.webkitRelativePath.split('/'), f]);
+  const satu = lain.some(([p]) => p.length === 2 && PROGRAM.test(p[1]));
+  const grup = {};
+  for (const [p, f] of lain) {
+    const n = satu || p.length < 3 ? 1 : 2;
+    (grup[p[n - 1]] = grup[p[n - 1]] || []).push([p.slice(n).join('/'), f]);
+  }
+  for (const nama in grup) {
+    if (!grup[nama].some(([n]) => PROGRAM.test(n))) continue;
+    try {
+      const z = new JSZip();
+      for (const [n, f] of grup[nama]) z.file(n, f);
+      catat(await tambah(nama, await z.generateAsync({type: 'blob'})));
+    } catch (err) { gagal++; }
+  }
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+  await rak();
+  lapor(masuk + ' game masuk rak' + (gagal ? ', ' + gagal + ' gagal' : '') + '.');
+}
+el('berkas').onchange = el('folder').onchange = impor;
+rak();
+})();
+</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+</body>
+</html>
